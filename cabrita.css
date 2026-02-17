@@ -1,0 +1,114 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#000;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    position:relative;
+    z-index:3;
+}
+
+/* Botón neón */
+.gift-btn{
+    padding:18px 45px;
+    font-size:20px;
+    border-radius:50px;
+    background:transparent;
+    border:2px solid #00eaff;
+    color:#00eaff;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 20px #00eaff;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 10px #00eaff;}
+    50%{box-shadow:0 0 30px #00eaff;}
+    100%{box-shadow:0 0 10px #00eaff;}
+}
+
+.gift-btn:hover{
+    background:#00eaff;
+    color:#000;
+}
+
+.hidden{
+    display:none;
+}
+
+.content{
+    animation:fadeUp 1.5s ease forwards;
+}
+
+.title{
+    font-size:35px;
+    letter-spacing:3px;
+    text-shadow:0 0 20px white;
+}
+
+.name{
+    font-size:75px;
+    margin:15px 0;
+    color:#00eaff;
+    text-shadow:0 0 40px #00eaff;
+}
+
+.nick{
+    font-size:25px;
+    color:#ffd700;
+}
+
+.message{
+    margin-top:25px;
+    font-size:20px;
+    max-width:500px;
+    line-height:1.6;
+    min-height:60px;
+}
+
+/* Animaciones */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* Explosión */
+.explosion{
+    position:absolute;
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    background:radial-gradient(circle,#00eaff,transparent 70%);
+    opacity:0;
+    pointer-events:none;
+}
+
+.explode{
+    animation:explodeAnim 0.8s ease-out forwards;
+}
+
+@keyframes explodeAnim{
+    from{transform:scale(0);opacity:1;}
+    to{transform:scale(6);opacity:0;}
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
